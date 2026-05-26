@@ -1,0 +1,42 @@
+{% extends 'page.html.twig' %}
+
+{% block content %}
+{{ parent() }}
+
+<h2>Record a Transaction</h2>
+<div class="bgsu_common__flex bgsu_common__closer">
+    {% for button in buttons %}
+    <form method="post" class="bgsu_common_form bgsu_common__left">
+        <p>
+            <button type="submit" class="bgsu_common_button bgsu_common_button__primary bgsu_common__full bgsu_common__lead">
+                <strong>{{ button.label }}</strong>
+            </button>
+            <input type="hidden" name="label" value="{{ button.label }}">
+            {% for id, value in button.fields %}
+            <input type="hidden" name="field[{{ id }}]" value="{{ value }}">
+            {% endfor %}
+        </p>
+    </form>
+    {% endfor %}
+</div>
+
+{% if transaction %}
+<h3>Last Transaction Recorded Here</h3>
+<p>
+    {% if transaction.date %}
+        <strong>{{ transaction.date|date('l, F j, Y \\a\\t g:i A') }}</strong><br>
+    {% endif %}
+    {% if transaction.id %}
+        #{{ transaction.id }}
+    {% endif %}
+    {% if transaction.label %}
+         &ndash; {{ transaction.label }}
+    {% endif %}
+</p>
+{% endif %}
+
+<p>
+    <a href="https://{{ host }}/admin/transaction/browse/list?anid={{ dataset_id }}" class="bgsu_common_button" target="_blank">View all transactions</a>
+</p>
+
+{% endblock %}
